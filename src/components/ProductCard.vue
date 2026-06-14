@@ -2,7 +2,7 @@
 import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 
-// ─── PROPS ──────────────────────────────────────────────────────────────────
+// PROPS
 const props = defineProps({
   product: {
     type: Object,
@@ -12,12 +12,12 @@ const props = defineProps({
 
 const router = useRouter()
 
-// ─── NAVIGATION ─────────────────────────────────────────────────────────────
+// NAVIGATION 
 function goToProduct() {
   router.push({ name: 'product', params: { id: props.product.id } })
 }
 
-// ─── LIFECYCLE HOOKS ────────────────────────────────────────────────────────
+// LIFECYCLE HOOKS 
 onMounted(() => {
   console.log(`ProductCard mounted — ${props.product.name}`)
 })

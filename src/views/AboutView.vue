@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, onUnmounted } from 'vue'
 
-// ─── LIFECYCLE HOOKS ────────────────────────────────────────────────────────
+// LIFECYCLE HOOKS 
 onMounted(() => {
   console.log('AboutView mounted')
 })

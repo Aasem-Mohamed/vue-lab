@@ -3,7 +3,7 @@ import { onMounted, onUnmounted } from 'vue'
 import CarouselBanner from '../components/CarouselBanner.vue'
 import ProductCard from '../components/ProductCard.vue'
 
-// ─── PROPS ──────────────────────────────────────────────────────────────────
+// PROPS
 const props = defineProps({
   products: {
     type: Array,
@@ -11,7 +11,7 @@ const props = defineProps({
   }
 })
 
-// ─── LIFECYCLE HOOKS ────────────────────────────────────────────────────────
+// LIFECYCLE HOOKS
 onMounted(() => {
   console.log(`HomeView mounted — ${props.products.length} products loaded`)
 })

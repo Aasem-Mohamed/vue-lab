@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted } from 'vue'
 
-// ─── PROPS & EMITS ──────────────────────────────────────────────────────────
+// PROPS & EMITS 
 const props = defineProps({
   product: {
     type: Object,
@@ -11,17 +11,17 @@ const props = defineProps({
 
 const emit = defineEmits(['buy'])
 
-// ─── COMPUTED ───────────────────────────────────────────────────────────────
+// COMPUTED
 const discountedPrice = computed(() => {
   return props.product.price - (props.product.price * props.product.discount / 100)
 })
 
-// ─── BUY HANDLER ────────────────────────────────────────────────────────────
+// BUY HANDLER
 function onBuy() {
   emit('buy', props.product.id)
 }
 
-// ─── LIFECYCLE HOOKS ────────────────────────────────────────────────────────
+// LIFECYCLE HOOKS
 onMounted(() => {
   console.log('ProductDetails mounted')
 })

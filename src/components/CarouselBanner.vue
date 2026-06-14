@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 
-// ─── PROPS ──────────────────────────────────────────────────────────────────
+// PROPS 
 const props = defineProps({
   products: {
     type: Array,
@@ -9,7 +9,7 @@ const props = defineProps({
   }
 })
 
-// ─── ACTIVE SLIDE STATE ──────────────────────────────────────────────────────
+// ACTIVE SLIDE STATE 
 const activeSlide = ref(0)
 
 function setSlide(index) {
@@ -26,7 +26,7 @@ function nextSlide() {
   activeSlide.value = (activeSlide.value === props.products.length - 1) ? 0 : activeSlide.value + 1
 }
 
-// ─── LIFECYCLE HOOKS ────────────────────────────────────────────────────────
+// LIFECYCLE HOOKS 
 onMounted(() => {
   console.log('CarouselBanner mounted')
 })

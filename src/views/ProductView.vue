@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import ProductDetails from '../components/ProductDetails.vue'
 import ProductCard from '../components/ProductCard.vue'
 
-// ─── PROPS & EMITS ──────────────────────────────────────────────────────────
+// PROPS & EMITS 
 const props = defineProps({
   products: {
     type: Array,
@@ -14,10 +14,10 @@ const props = defineProps({
 
 const emit = defineEmits(['buy'])
 
-// ─── ROUTE ──────────────────────────────────────────────────────────────────
+// ROUTE
 const route = useRoute()
 
-// ─── COMPUTED ───────────────────────────────────────────────────────────────
+// COMPUTED
 // Find the product matching the route :id param
 const currentProduct = computed(() => {
   return props.products.find(p => p.id === Number(route.params.id))
@@ -29,13 +29,13 @@ const relatedProducts = computed(() => {
   return props.products.filter(p => p.id !== currentProduct.value.id)
 })
 
-// ─── EVENT RELAY ────────────────────────────────────────────────────────────
+// EVENT RELAY 
 function onBuy(productId) {
   // Relay buy event up to App.vue
   emit('buy', productId)
 }
 
-// ─── LIFECYCLE HOOKS ────────────────────────────────────────────────────────
+// LIFECYCLE HOOKS 
 onMounted(() => {
   console.log(`ProductView mounted for ID: ${route.params.id}`)
 })
